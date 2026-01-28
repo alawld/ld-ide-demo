@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  ld-ide-demo:
+    build: .
+    ports:
+      - "3000:3000"
+      - "8765:8765"
+    environment:
+      LD_SDK_KEY: ${LD_SDK_KEY}
+      LD_FLAG_KEY: ${LD_FLAG_KEY:-cursor-ide-demo}
+      LD_PROJECT_KEY: ${LD_PROJECT_KEY:-LD-IDE-Demo}
+      LD_DEV_SERVER_URL: ${LD_DEV_SERVER_URL:-http://localhost:8765}
+      LD_ACCESS_TOKEN: ${LD_ACCESS_TOKEN}
+      LD_SOURCE_ENV: ${LD_SOURCE_ENV:-test}
+      LD_DEV_SERVER_PORT: ${LD_DEV_SERVER_PORT:-8765}
+    restart: unless-stopped
